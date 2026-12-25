@@ -1,0 +1,162 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#f6eee8"><title>Sebuah Titipan Kecil</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--rose:#b9797c;--ink:#493a3b;--muted:#927f7d;--green:#4c9a70}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f8eeea,#f1e0df 55%,#ead9d5);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}.corner{position:fixed;top:15px;right:15px;z-index:20}.hint{border:1px solid #d7b4b1;background:#fff9f3;color:#79575a;padding:10px 14px;border-radius:25px;font-size:12px;box-shadow:0 5px 18px #8f62621a}.screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:72px 17px 30px}.screen.active{display:flex}.login-card{width:min(390px,100%);text-align:center;padding:30px 25px 26px;border:1px solid white;background:#fffaf4df;border-radius:28px;box-shadow:0 22px 70px #8b5d5d20}.flower{font-size:31px}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#ad7779}.login-card h1{font:500 34px 'Playfair Display',Georgia,serif;margin:10px 0 7px}.sub{font-size:13px;color:var(--muted);line-height:1.7}.dots{display:flex;justify-content:center;gap:12px;margin:23px 0 19px}.dot{width:12px;height:12px;border:1.5px solid #c18c8e;border-radius:50%}.dot.filled{background:#b9797c}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:270px;margin:auto}.key{height:57px;border:1px solid #f0deda;border-radius:17px;background:#fffdf9;color:#634d4d;font-size:22px;box-shadow:0 3px 0 #ead8d3}.key:active{transform:translateY(2px);box-shadow:none;background:#f9e9e6}.key.small{font-size:14px}.login-status{height:22px;margin:13px 0 0;color:#b16e72;font-size:12px}.hintline{font-size:11px;color:#a18b87;margin-top:8px}.credit{font-size:11px;letter-spacing:2px;color:#a77e7d;margin-top:23px}
+.letter-wrap{width:min(790px,100%)}.letter-top{text-align:center;margin:0 0 18px}.letter-top h1{font:500 clamp(34px,6vw,54px) 'Playfair Display',Georgia,serif;margin:7px 0;color:#6b4d4c}.paper{position:relative;background:linear-gradient(135deg,#fffdf8,#fff7f0);border:1px solid white;border-radius:5px 24px 5px 24px;padding:clamp(24px,6vw,58px);box-shadow:0 20px 60px #835c5b20;overflow:hidden}.paper:before{content:"";position:absolute;inset:12px;border:1px solid #e8d5cc;pointer-events:none;border-radius:3px 17px 3px 17px}.paper:after{content:"";position:absolute;top:-50px;right:-40px;width:170px;height:170px;border-radius:50%;background:#f4e1dc66}.paper-content{position:relative;z-index:1;min-height:310px}.step{font-size:10px;letter-spacing:2.5px;color:#b17d7d;text-transform:uppercase;margin-bottom:18px}.paper h2{font:500 clamp(25px,4vw,36px)/1.2 'Playfair Display',Georgia,serif;color:#704f4e;margin:0 0 22px}.paper p{font:clamp(16px,2vw,19px)/1.95 'Playfair Display',Georgia,serif;color:#655353;margin:0 0 17px}.signature{font:italic 20px 'Playfair Display',Georgia,serif;color:#a66e73;margin-top:28px}.byline{text-align:right;font-size:10px;letter-spacing:2px;color:#a77e7d;margin-top:28px}.navrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px}.navbtn{border:0;border-radius:25px;padding:12px 20px;background:#b77b7e;color:white;box-shadow:0 5px 15px #a66b6c35;font-weight:600}.navbtn:disabled{opacity:.35;cursor:not-allowed}.navbtn.green{background:var(--green)}.pager{font-size:11px;color:#9b8280;letter-spacing:1px}.progress{height:3px;background:#e5cfca;border-radius:5px;margin-top:14px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:#b77b7e;transition:width .3s}.reply-wrap{width:min(720px,100%);margin:25px auto 0;text-align:center}.reply-wrap h3{font:500 27px 'Playfair Display',Georgia,serif;color:#704f4e;margin:0 0 8px}.reply-wrap p{font-size:13px;color:#917c79;line-height:1.7}textarea{width:100%;min-height:115px;resize:vertical;border:1px solid #e5cfca;background:#fffdf9;border-radius:17px;padding:15px;color:#554343;font:14px 'DM Sans',sans-serif;line-height:1.6}.sendrow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}.send{border:0;border-radius:25px;padding:12px 18px;background:#268b58;color:white;font-size:13px;font-weight:600}.send.ig{background:#a65b82}.note{font-size:10px;color:#a18b87;margin-top:12px;line-height:1.6}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#4b3a3b;color:white;padding:11px 17px;border-radius:25px;font-size:12px;transition:.25s;z-index:40;white-space:nowrap}.toast.show{opacity:1;transform:translateX(-50%)}.fly{animation:fly .58s cubic-bezier(.2,.75,.2,1)}@keyframes fly{0%{opacity:0;transform:translate(50px,18px) rotate(2deg) scale(.97);filter:blur(3px)}65%{opacity:1;transform:translate(-5px,-3px) rotate(-.5deg)}100%{opacity:1;transform:none;filter:none}}@media(max-width:480px){.login-card{padding:27px 19px}.key{height:54px}.paper-content{min-height:370px}.navbtn{padding:11px 15px;font-size:12px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Fitur tambahan */
+body.night{--ink:#f1e4df;--muted:#c0aaa5;background:radial-gradient(circle at top,#342b3d,#171923 70%);color:#f1e4df}
+body.night .login-card,body.night .paper{background:linear-gradient(140deg,#302b34,#25232d);border-color:#51424b;box-shadow:0 20px 70px #0006}
+body.night .paper:before{border-color:#66515a}body.night .paper h2,body.night .paper p,body.night .reply-wrap h3{color:#f0dfd9}body.night .letter-top h1{color:#f1d8d4}body.night .sub,body.night .paper .step,body.night .pager,body.night .reply-wrap p{color:#c5aaa8}body.night textarea{background:#282630;color:#fff;border-color:#66515a}body.night .key{background:#302b34;color:#f4e8e4;border-color:#58464e}
+.tools{position:fixed;top:15px;left:15px;z-index:22;display:flex;gap:7px}.toolbtn{border:1px solid #d7b4b1;background:#fff9f3;color:#79575a;padding:9px 12px;border-radius:22px;font-size:11px;box-shadow:0 5px 18px #8f62621a}
+body.night .toolbtn,body.night .hint{background:#302b34;color:#f3deda;border-color:#65515a}
+.envelope-screen{flex-direction:column;text-align:center}.envelope{width:min(330px,82vw);height:220px;position:relative;margin:28px auto 20px;cursor:pointer;filter:drop-shadow(0 18px 20px #76505030);transition:transform .3s}.envelope:hover{transform:translateY(-5px)}.env-back{position:absolute;inset:0;background:#c98f91;border-radius:12px}.env-letter{position:absolute;left:9%;right:9%;top:12%;height:78%;background:#fffaf2;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#765456;transition:transform .8s;box-shadow:0 2px 8px #754c4c20}.env-letter b{font:italic 23px 'Playfair Display',Georgia,serif}.env-front{position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#b97c80 50%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-radius:12px}.env-flap{position:absolute;top:0;left:0;width:100%;height:60%;background:#d9a5a2;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}.envelope.open .env-flap{transform:rotateX(180deg)}.envelope.open .env-letter{transform:translateY(-75px);z-index:2}
+.timeline{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.timeline span{font-size:11px;padding:8px 10px;border-radius:18px;background:#f5e7e2;color:#805c5d;border:1px solid #ead4ce}body.night .timeline span{background:#3a303a;color:#f1d8d4;border-color:#5c4852}
+.secret-box,.ending-box{margin:20px auto 0;padding:22px;border:1px solid #ead4ce;border-radius:18px;background:#fff8f1;text-align:center;max-width:620px}body.night .secret-box,body.night .ending-box{background:#302b34;border-color:#5c4852}.secret-box p,.ending-box p{font:16px/1.8 'Playfair Display',Georgia,serif}.secret-content{display:none}.secret-content.open{display:block;animation:fly .5s}.type-cursor:after{content:'▍';animation:blink .8s infinite}@keyframes blink{50%{opacity:0}}
+.petal{position:fixed;top:-30px;z-index:60;pointer-events:none;animation:petalfall 3.8s linear forwards;font-size:20px}@keyframes petalfall{to{transform:translate(var(--drift),105vh) rotate(500deg);opacity:0}}
+.paper.flip{animation:pageflip .55s ease}@keyframes pageflip{0%{transform:perspective(900px) rotateY(0);opacity:1}45%{transform:perspective(900px) rotateY(-12deg);opacity:.65}100%{transform:perspective(900px) rotateY(0);opacity:1}}
+@media(max-width:480px){.tools{top:12px;left:10px}.toolbtn{padding:8px 9px;font-size:10px}.corner{top:12px;right:10px}.envelope{height:190px}}
+
+
+/* VISUAL BARU: pastel scrapbook / soft-girl journal */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Gochi+Hand&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--rose:#d27f9f;--ink:#59485d;--muted:#9b879e;--green:#6d9f88}
+body{background-color:#fff5fa;background-image:radial-gradient(ellipse at 8% 12%,#f9dce9 0,transparent 32%),radial-gradient(ellipse at 92% 22%,#e9defb 0,transparent 30%),radial-gradient(ellipse at 50% 100%,#fce6e9 0,transparent 42%);background-attachment:fixed;color:#59485d}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:radial-gradient(#d99bb6 0.7px,transparent .7px);background-size:17px 17px;z-index:-1}
+.screen{padding-top:78px}
+.login-card{position:relative;border:2px solid #fff;background:linear-gradient(145deg,#fffafd,#fff1f7);border-radius:34px 34px 22px 22px;box-shadow:0 24px 70px #b77b9a26;outline:1px dashed #e9b9ce;outline-offset:-10px}
+.login-card:after{content:"♡";position:absolute;right:25px;top:16px;color:#e4a2bf;font-size:22px;transform:rotate(12deg)}
+.flower{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fbe4ef;color:#c8799b;box-shadow:0 5px 18px #e5b5ca55}
+.eyebrow{color:#bb7899;letter-spacing:3px}
+.login-card h1,.letter-top h1{color:#76566f}
+.key{border:1px solid #f1d5e3;background:#fffafd;color:#76566f;border-radius:21px;box-shadow:0 4px 0 #efd5e2}
+.key:active{background:#fce9f1}
+.hint,.toolbtn{border:1px solid #edc9da;background:#fff9fd;color:#986783;box-shadow:0 7px 20px #b77b9a16}
+.letter-wrap{max-width:850px}
+.letter-top{position:relative;padding:8px 0 18px}
+.letter-top:before{content:"✿  ✧  ♡";display:block;font-size:17px;letter-spacing:9px;color:#d58aaa;margin-bottom:9px}
+.letter-top h1{font-size:clamp(34px,7vw,58px);text-shadow:2px 3px 0 #fff}
+.paper{background:linear-gradient(135deg,#fffdfd,#fff8fc 60%,#fffafd);border:1px solid #fff;border-radius:25px 9px 25px 9px;padding:clamp(25px,6vw,64px);box-shadow:0 25px 75px #a8759825;transform:rotate(-.25deg)}
+.paper:before{inset:14px;border:1px dashed #e8c6d8;border-radius:17px 5px 17px 5px}
+.paper:after{top:14px;right:20px;width:42px;height:42px;background:#f7dce9;border-radius:50%;opacity:.75}
+.paper-content{min-height:310px}
+.paper .step{display:inline-block;padding:7px 13px;border-radius:20px;background:#fbe9f1;color:#b57695;letter-spacing:1.7px}
+.paper h2{color:#76566f}
+.paper p{color:#68596a}
+.signature{color:#bd7898}
+.navbtn{background:linear-gradient(135deg,#d78dab,#bd79a0);border-radius:15px 24px 15px 24px;box-shadow:0 7px 17px #c27d9c30}
+.navbtn.green{background:linear-gradient(135deg,#78ae94,#61947d)}
+.progress{height:6px;background:#f2dce8;border-radius:20px}
+.progress span{background:linear-gradient(90deg,#e6a4bf,#b98fd2);border-radius:20px}
+.timeline{justify-content:center;margin:22px 0 16px}
+.timeline span{background:#fff8fc;border:1px dashed #e8c5d7;color:#a36e8a;border-radius:8px 17px 8px 17px;padding:9px 13px;transform:rotate(-1deg)}
+.timeline span:nth-child(even){transform:rotate(1.2deg)}
+.reply-wrap{padding:24px 18px;background:#fff9fd;border:1px solid #f0d7e4;border-radius:26px;box-shadow:0 12px 35px #b77b9a12}
+.reply-wrap h3{color:#76566f}
+textarea{background:#fffefe;border-color:#edcede;border-radius:17px}
+.send{background:#6b9e83;border-radius:13px 22px 13px 22px}
+.send.ig{background:linear-gradient(120deg,#c77fa4,#9c83bd)}
+.secret-box,.ending-box{background:linear-gradient(145deg,#fff9fd,#fff0f6);border:1px dashed #e7bfd3;border-radius:8px 25px 8px 25px;box-shadow:0 12px 30px #b77b9a12}
+.ending-box{position:relative}
+.ending-box:before{content:"✧";position:absolute;top:10px;right:17px;color:#d38bab;font-size:24px}
+.envelope{filter:drop-shadow(0 20px 22px #bd8ba833)}
+.env-back{background:#d99bb7}
+.env-flap{background:#e8b6cc}
+.env-front{background:linear-gradient(145deg,transparent 49%,#c982a5 50%)}
+.env-letter{background:#fff8fc}
+body.night{background-image:radial-gradient(ellipse at 10% 10%,#44334b,transparent 38%),radial-gradient(ellipse at 90% 20%,#342e4c,transparent 35%),linear-gradient(145deg,#211d2a,#282131);color:#f1e5ed}
+body.night .login-card,body.night .paper,body.night .reply-wrap,body.night .secret-box,body.night .ending-box{background:linear-gradient(145deg,#332a3b,#292331);border-color:#59445b}
+body.night .paper:before{border-color:#6d5269}
+body.night .paper h2,body.night .paper p,body.night .reply-wrap h3{color:#f1e2ed}
+body.night .letter-top h1{color:#f4d8e8}
+body.night .timeline span,body.night .paper .step{background:#403044;color:#f0cce0;border-color:#6b5068}
+body.night .mini-feature{background:#342b3b;border-color:#614b62}
+body.night .mini-feature h3,body.night .mini-feature p{color:#f1e2ed}
+.extras-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 20px}
+.mini-feature{position:relative;overflow:hidden;min-height:190px;padding:20px 18px;background:linear-gradient(145deg,#fffafd,#fff0f6);border:1px solid #f0d4e2;border-radius:23px 9px 23px 9px;box-shadow:0 12px 30px #b77b9a12;text-align:center}
+.mini-feature:after{content:"✧";position:absolute;right:12px;top:5px;color:#e2abc3;font-size:25px}
+.mini-label{font-size:9px;letter-spacing:2px;color:#bf7e9c}
+.mini-feature h3{font:500 23px 'Playfair Display',Georgia,serif;color:#76566f;margin:10px 0}
+.mini-feature p{font:14px/1.7 'DM Sans',sans-serif;color:#8d788e;margin:7px 0 13px}
+.soft-action{border:1px solid #e8bfd2;background:#fffafd;color:#a36e8a;border-radius:20px;padding:9px 13px;font-size:11px}
+.bouquet{font-size:32px;letter-spacing:3px;padding:6px;transition:transform .4s}
+.bouquet.bloom{animation:blooming .8s ease}
+@keyframes blooming{0%{transform:scale(.7) rotate(-8deg)}65%{transform:scale(1.2) rotate(5deg)}100%{transform:scale(1)}}
+@media(max-width:560px){.extras-grid{grid-template-columns:1fr}.mini-feature{min-height:160px}.paper{transform:none}.letter-top:before{font-size:14px}}
+
+</style></head><body>
+<div class="tools"><button class="toolbtn" id="themeBtn" onclick="toggleNight()">☾ Mode malam</button><button class="toolbtn" id="musicBtn" onclick="toggleMusic()">♫ Musik: mati</button></div><div class="corner"><button class="hint" onclick="showPasswordHint()">✉ Pesan kecil</button></div>
+<section class="screen active" id="login"><div class="login-card"><div class="flower">✿</div><div class="eyebrow">A LITTLE THOUGHT, FROM ME</div><h1>Sebuah Titipan</h1><div class="sub">Silmi Kafatu Zahara<br>F9 2</div><p class="sub" style="margin-top:18px">Masukkan kode untuk membuka surat kecil ini.</p><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="keypad">
+<button class="key" onclick="press('1')">1</button><button class="key" onclick="press('2')">2</button><button class="key" onclick="press('3')">3</button><button class="key" onclick="press('4')">4</button><button class="key" onclick="press('5')">5</button><button class="key" onclick="press('6')">6</button><button class="key" onclick="press('7')">7</button><button class="key" onclick="press('8')">8</button><button class="key" onclick="press('9')">9</button><button class="key small" onclick="clearPin()">Hapus</button><button class="key" onclick="press('0')">0</button><button class="key small" onclick="backspace()">⌫</button></div><div class="login-status" id="status"></div><div class="hintline">Petunjuk kode ada di tombol pesan pojok kanan atas ♡</div><div class="credit">BY M VICKRY R</div></div></section>
+<section class="screen envelope-screen" id="envelopeScreen"><div class="eyebrow">Ada sesuatu untukmu</div><h1 style="font:500 clamp(30px,6vw,43px) 'Playfair Display',Georgia,serif;margin:10px 0;color:#805b5b">Ada yang ingin kutitipkan</h1><p class="sub">Buka amplop ini kalau kamu punya waktu untuk membaca sesuatu.</p><div class="envelope" id="envelope" onclick="openEnvelope()"><div class="env-back"></div><div class="env-letter"><span>Untuk Silmi</span><b>✿</b><small>sebuah titipan kecil</small></div><div class="env-front"></div><div class="env-flap"></div></div><button class="navbtn" onclick="openEnvelope()">Buka surat ♡</button></section>
+<section class="screen" id="letter"><div class="letter-wrap"><div class="letter-top"><div class="eyebrow">Beberapa hal yang ingin kutitipkan</div><h1>Sebuah Titipan untuk Silmi</h1></div><article class="paper"><div class="paper-content" id="content"></div></article><div class="navrow"><button class="navbtn" id="back" onclick="move(-1)">← Kembali</button><div class="pager" id="pager">01 / 06</div><button class="navbtn" id="next" onclick="move(1)">Selanjutnya →</button></div><div class="progress"><span id="progress"></span></div><div class="timeline" aria-label="Garis waktu kenangan"><span>Tentang rasa</span><span>Menjaga diri</span><span>Jalan masing-masing</span><span>Titipan hari ini</span></div>
+<div class="extras-grid">
+  <section class="mini-feature">
+    <div class="mini-label">✧ LITTLE REMINDER ✧</div>
+    <h3>Kartu kecil untukmu</h3>
+    <p id="affirmationText">Kamu boleh tumbuh dengan ritmemu sendiri. Nggak perlu membandingkan perjalananmu dengan siapa pun.</p>
+    <button class="soft-action" onclick="nextAffirmation()">Ambil kartu lain ↗</button>
+  </section>
+  <section class="mini-feature bouquet-feature">
+    <div class="mini-label">A FLOWER FOR YOU</div>
+    <div class="bouquet" id="bouquet" aria-label="Buket bunga digital">🌷 🌸 🌼</div>
+    <p>Sedikit bunga virtual, sebagai tanda semoga harimu baik.</p>
+    <button class="soft-action" onclick="bloomBouquet()">Mekarkan bunga ✿</button>
+  </section>
+</div><div class="secret-box"><button class="toolbtn" onclick="toggleSecret()">🔐 Buka pesan rahasia</button><div class="secret-content" id="secretContent"><p>Pesan rahasiaku sederhana: jangan terburu-buru menentukan langkah hanya karena takut tertinggal. Beri dirimu waktu untuk belajar, tumbuh, dan mengenali apa yang benar-benar baik untukmu.</p></div></div><div class="reply-wrap" id="reply" hidden><h3>Kalau kamu sudah selesai membaca…</h3><p>Aku nggak berharap kamu harus membalas dengan cara tertentu. Kalau kamu ingin menyampaikan sesuatu, kamu boleh menuliskannya di sini. Terima kasih sudah meluangkan waktu.</p><textarea id="replyText" placeholder="Tulis pesanmu di sini..."></textarea><div class="sendrow"><button class="send" onclick="sendWhatsApp()">↗ Kirim lewat WhatsApp</button><button class="send ig" onclick="sendInstagram()">◎ Buka Instagram</button></div><div class="note">WhatsApp akan membuka chat dengan pesan yang sudah disiapkan. Tombol Instagram membuka profil; salin pesan jika ingin mengirimkannya lewat DM.</div></div><div class="ending-box" id="endingBox"><div class="eyebrow">Halaman terakhir</div><p>Sampai di sini titipan kecil dariku. Kamu tidak harus menjawab atau menjanjikan apa pun. Ambil bagian yang menurutmu baik, dan jalani hidupmu dengan pilihanmu sendiri.</p><button class="toolbtn" onclick="saveMemory()">♡ Simpan kenangan</button><button class="toolbtn" onclick="revealLast()">Buka pesan terakhir</button><p id="lastMessage" hidden>Kalau nanti hidup membawa kita ke jalan yang berbeda, semoga kita tetap baik-baik saja. Aku nggak meminta kamu menungguku. Aku hanya berharap kamu selalu dijaga oleh hal-hal baik.</p></div><div class="byline">A NOTE FROM M VICKRY R</div></div></section><div class="toast" id="toast"></div>
+<script>
+'use strict';
+const PASSWORD='2026';
+const pages=[
+{tag:'Pembuka',title:'Ada sesuatu yang ingin kutitipkan.',body:['Hai, Silmi. Kali ini aku nggak datang untuk mengulang cerita yang sudah lewat. Aku cuma ingin menitipkan beberapa kata yang selama ini tersimpan di pikiranku. Bacanya santai saja, ya.','Aku tahu setiap orang punya pilihan dan jalannya sendiri. Jadi, anggap tulisan ini sebagai pesan dari seseorang yang pernah menyimpan rasa, bukan aturan yang harus kamu ikuti.']},
+{tag:'Sebuah harapan',title:'Aku ingin kamu menjaga dirimu.',body:['Ada satu hal yang ingin aku sampaikan: selama kamu masih dalam masa belajar dan sedang membangun masa depan, aku berharap kamu bisa memberi ruang untuk dirimu sendiri. Kejar dulu hal-hal yang ingin kamu capai, bahagiakan orang-orang yang menyayangimu, dan kenali dirimu lebih jauh.','Bukan berarti perasaan atau hubungan itu sesuatu yang buruk. Aku hanya berharap kamu nggak perlu terburu-buru menjalani sesuatu hanya karena orang lain melakukannya. Semua ada waktunya, dan kamu berhak menentukan waktumu sendiri.']},
+{tag:'Yang sebenarnya kurasakan',title:'Jujur, terkadang ada rasa iri.',body:['Aku mau jujur, terkadang ada rasa iri saat membayangkan kamu dekat atau bersama orang lain. Tapi aku sadar, rasa iri itu adalah perasaanku sendiri, bukan alasan untuk mengatur siapa yang boleh ada di hidupmu.','Kalau suatu hari kamu memilih jalan yang berbeda, aku akan belajar menerima. Aku nggak punya hak untuk menahan langkahmu. Aku cuma ingin kamu memilih seseorang yang menghargaimu, membuatmu merasa aman, dan mendukung hal-hal baik yang sedang kamu perjuangkan.']},
+{tag:'Titipan kecil',title:'Kalau boleh, aku ingin menitipkan ini.',body:['Jangan sampai kamu kehilangan kesempatan untuk tumbuh hanya karena terburu-buru ingin memiliki seseorang. Tetap utamakan sekolah, keluarga, cita-cita, dan kebahagiaanmu sendiri. Pilihlah hal-hal yang membuatmu berkembang, bukan yang membuatmu merasa harus berubah demi diterima.','Dan kalau nanti kamu sudah lebih dewasa, sudah punya tujuan yang jelas, lalu hidup mempertemukanmu dengan seseorang, semoga orang itu bisa menjagamu dengan baik. Kalau ternyata jalan kita tidak lagi searah, nggak apa-apa. Aku tetap berharap yang terbaik untukmu.']},
+{tag:'Tanpa paksaan',title:'Ini bukan permintaan untuk menungguku.',body:['Aku nggak sedang meminta kamu berjanji, menunggu, atau menjauh dari siapa pun demi aku. Aku juga nggak ingin membuatmu merasa bersalah karena menjalani pilihanmu sendiri. Hidupmu tetap milikmu, dan keputusanmu tetap harus datang dari hatimu.','Aku hanya menitipkan harapan sederhana: jaga diri, jangan terburu-buru, dan jangan lupakan hal-hal yang penting untuk masa depanmu. Kalau suatu saat kita punya jalan masing-masing, semoga kita tetap bisa mengingat semuanya dengan tenang dan saling menghargai.']},
+{tag:'Penutup',title:'Itu saja yang ingin kutitipkan.',body:['Terima kasih sudah membaca sampai bagian ini. Mungkin kata-kataku nggak sempurna, tetapi aku berharap maksud baiknya bisa kamu pahami. Aku akan tetap belajar menjadi lebih dewasa dalam menyikapi perasaan dan menghargai pilihan orang lain.','Semoga langkahmu selalu dimudahkan. Jangan lupa bahagia, jangan lupa menjaga diri, dan tetap jadi dirimu sendiri. Apa pun yang terjadi nanti, semoga kamu selalu menemukan hal-hal baik dalam perjalananmu.'],sign:'Dari seseorang yang pernah menyimpan rasa, M Vickry R'}];
+let pin='',index=0,typingTimer=null,audioCtx=null,musicTimer=null,musicOn=false;
+function press(n){if(pin.length>=4)return;pin+=n;drawDots();if(pin.length===4)setTimeout(checkPin,160)}
+function drawDots(){document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('filled',i<pin.length))}
+function clearPin(){pin='';drawDots();document.getElementById('status').textContent=''}
+function backspace(){pin=pin.slice(0,-1);drawDots()}
+function checkPin(){if(pin===PASSWORD){document.getElementById('login').classList.remove('active');document.getElementById('envelopeScreen').classList.add('active');pin='';drawDots()}else{document.getElementById('status').textContent='Kode belum tepat. Coba lagi ya.';pin='';drawDots()}}
+function showPasswordHint(){toast('Pesan kecil: password-nya adalah 2026 ♡')}
+function openEnvelope(){const env=document.getElementById('envelope');env.classList.add('open');setTimeout(()=>{document.getElementById('envelopeScreen').classList.remove('active');document.getElementById('letter').classList.add('active');index=0;render();window.scrollTo(0,0)},750)}
+function render(){clearInterval(typingTimer);const p=pages[index],c=document.getElementById('content');c.innerHTML=`<div class="step">${p.tag}</div><h2>${p.title}</h2>${p.body.map(t=>`<p class="type-line"></p>`).join('')}${p.sign?`<div class="signature">${p.sign}</div>`:''}`;c.classList.remove('fly');void c.offsetWidth;c.classList.add('fly');const lines=[...c.querySelectorAll('.type-line')];let line=0,char=0;function typeNext(){if(line>=lines.length)return;let text=p.body[line];if(char<text.length){lines[line].textContent+=text[char++];typingTimer=setTimeout(typeNext,9)}else{line++;char=0;typingTimer=setTimeout(typeNext,180)}}typeNext();c.onclick=()=>{if(line<lines.length){clearInterval(typingTimer);lines.forEach((el,i)=>el.textContent=p.body[i]);line=lines.length}};
+ document.getElementById('pager').textContent=String(index+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');document.getElementById('progress').style.width=((index+1)/pages.length*100)+'%';document.getElementById('back').disabled=index===0;document.getElementById('next').textContent=index===pages.length-1?'Selesai ✓':'Selanjutnya →';document.getElementById('next').classList.toggle('green',index===pages.length-1);document.getElementById('reply').hidden=index!==pages.length-1;document.getElementById('endingBox').style.display=index===pages.length-1?'block':'none';document.querySelector('.paper').classList.remove('flip')}
+function move(d){if(index===pages.length-1&&d>0){document.getElementById('reply').scrollIntoView({behavior:'smooth',block:'center'});return}const paper=document.querySelector('.paper');paper.classList.remove('flip');void paper.offsetWidth;paper.classList.add('flip');index=Math.max(0,Math.min(pages.length-1,index+d));setTimeout(()=>{render();window.scrollTo({top:0,behavior:'smooth'})},180)}
+function toggleNight(){document.body.classList.toggle('night');const on=document.body.classList.contains('night');document.getElementById('themeBtn').textContent=on?'☀ Mode terang':'☾ Mode malam'}
+function toggleSecret(){document.getElementById('secretContent').classList.toggle('open');if(document.getElementById('secretContent').classList.contains('open'))petals(8)}
+function petals(count=14){for(let i=0;i<count;i++){const el=document.createElement('span');el.className='petal';el.textContent=['✿','❀','♡'][Math.floor(Math.random()*3)];el.style.left=Math.random()*100+'vw';el.style.setProperty('--drift',(Math.random()*180-90)+'px');el.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),4700)}}
+function toggleMusic(){if(musicOn){musicOn=false;clearTimeout(musicTimer);if(audioCtx)audioCtx.suspend();document.getElementById('musicBtn').textContent='♫ Musik: mati';return}try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast('Audio tidak didukung browser ini.');return}audioCtx=audioCtx||new AC();audioCtx.resume();musicOn=true;document.getElementById('musicBtn').textContent='♫ Musik: nyala';playNotes()}catch(e){toast('Musik tidak dapat diputar di browser ini.')}}
+function playNotes(){if(!musicOn||!audioCtx)return;const notes=[261.63,329.63,392,329.63,293.66,349.23,392,349.23];let i=0;function one(){if(!musicOn)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[i++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.025,audioCtx.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.65);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.7);musicTimer=setTimeout(one,720)}one()}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
+function getReply(){let t=document.getElementById('replyText').value.trim();return t||'Hai, aku Silmi. Aku sudah membaca suratmu. Terima kasih sudah menyampaikannya.'}
+function sendWhatsApp(){let text='Hai, aku Silmi. Aku sudah membaca surat yang kamu buat.\n\n'+getReply();window.open('https://wa.me/6283177336914?text='+encodeURIComponent(text),'_blank','noopener')}
+async function sendInstagram(){let text=getReply();try{await navigator.clipboard.writeText(text);toast('Pesan disalin. Membuka Instagram…')}catch(e){toast('Buka Instagram, lalu tulis pesanmu di DM.')}setTimeout(()=>window.open('https://www.instagram.com/mhvryrzz_14/','_blank','noopener'),500)}
+function saveMemory(){const text='Sebuah Titipan untuk Silmi\n\n'+pages.map(p=>p.title+'\n'+p.body.join('\n\n')).join('\n\n')+'\n\nA NOTE FROM M VICKRY R';const blob=new Blob([text],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='titipan-untuk-silmi.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Titipan tersimpan sebagai file teks ♡')}
+function revealLast(){const el=document.getElementById('lastMessage');el.hidden=false;petals(18)}
+
+const affirmations=[
+  'Kamu boleh tumbuh dengan ritmemu sendiri. Nggak perlu membandingkan perjalananmu dengan siapa pun.',
+  'Pelan-pelan juga tetap sebuah kemajuan. Hargai setiap usaha kecil yang sudah kamu lakukan.',
+  'Masa depanmu layak diperjuangkan. Jangan lupa memberi waktu untuk mimpi-mimpimu.',
+  'Kamu tetap berharga tanpa harus menjadi seperti yang orang lain inginkan.',
+  'Semoga hari-harimu dipenuhi hal sederhana yang membuatmu merasa tenang dan bahagia.',
+  'Jangan terlalu keras pada diri sendiri. Istirahat juga bagian dari perjalanan.'
+];
+let affirmationIndex=0;
+function nextAffirmation(){
+  affirmationIndex=(affirmationIndex+1)%affirmations.length;
+  const el=document.getElementById('affirmationText');
+  el.style.opacity=0;
+  setTimeout(()=>{el.textContent=affirmations[affirmationIndex];el.style.opacity=1},180);
+}
+function bloomBouquet(){
+  const el=document.getElementById('bouquet');
+  el.classList.remove('bloom');void el.offsetWidth;el.classList.add('bloom');
+  petals(12);toast('Semoga harimu seindah bunga-bunga ini ✿');
+}
+
+document.addEventListener('keydown',e=>{if(!document.getElementById('login').classList.contains('active'))return;if(/^[0-9]$/.test(e.key))press(e.key);if(e.key==='Backspace')backspace();if(e.key==='Escape')clearPin()});
+</script></body></html>
